@@ -26,6 +26,7 @@ def obtener_estado_conector():
             else "CONFIGURACION_PENDIENTE"
         ),
         "variables_faltantes": obtener_faltantes_instagram(configuracion),
+        "asistente_configurado": bool(configuracion["asistente_id"]),
     }
 
 
@@ -122,10 +123,19 @@ def extraer_mensajes_instagram(evento):
 def responder_con_asistente_instagram(remitente_id, texto):
     """Ejecuta el asistente fabricado para una conversación de Instagram."""
     ruta_proyecto = Path(__file__).resolve().parent
+    configuracion = obtener_configuracion_instagram()
+    asistente_id = configuracion["asistente_id"].strip()
+
+    if not asistente_id or Path(asistente_id).name != asistente_id:
+        return (
+            "El asistente de Instagram todavía no fue seleccionado "
+            "para esta cuenta."
+        )
+
     ruta_asistente = (
         ruta_proyecto
         / "asistentes"
-        / "AST-000001"
+        / asistente_id
         / "asistente.py"
     )
 

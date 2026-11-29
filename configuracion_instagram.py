@@ -53,6 +53,11 @@ def obtener_configuracion_instagram():
         "graph_api_version": obtener_variable_entorno(
             "INSTAGRAM_GRAPH_API_VERSION",
         ),
+        # El asistente se configura por canal y nunca queda fijado a un
+        # proyecto de prueba dentro del código.
+        "asistente_id": obtener_variable_entorno(
+            "INSTAGRAM_ASISTENTE_ID",
+        ),
     }
 
 

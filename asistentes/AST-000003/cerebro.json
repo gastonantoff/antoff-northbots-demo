@@ -1,0 +1,377 @@
+{
+    "version": "1.0",
+    "pipeline": [
+        "DETECTAR_INTENCION",
+        "ACTUALIZAR_CONTEXTO",
+        "EVALUAR_REQUISITOS",
+        "DETERMINAR_DECISION",
+        "SELECCIONAR_FUNCION",
+        "SELECCIONAR_ACCION",
+        "SELECCIONAR_HERRAMIENTA",
+        "ORQUESTAR",
+        "CONTROLAR_AUTONOMIA",
+        "EJECUTAR"
+    ],
+    "intenciones": [
+        {
+            "id": 11,
+            "proyecto_id": 3,
+            "intencion_id": 13,
+            "nombre": "Hablar con Gastón",
+            "codigo": "ANTOFF_DERIVACION_HUMANA",
+            "descripcion": "La persona solicita hablar o continuar con una persona responsable.",
+            "categoria": "ATENCION",
+            "prioridad": 0,
+            "requiere_contexto": 0,
+            "permite_derivacion": 1,
+            "activa": 1,
+            "patrones": [
+                {
+                    "id": 38,
+                    "intencion_id": 13,
+                    "patron": "Hablar con Gaston",
+                    "tipo": "FRASE",
+                    "prioridad": 100,
+                    "activo": 1,
+                    "fecha_creacion": "2026-11-26 01:13:06",
+                    "fecha_actualizacion": "2026-11-26 01:13:06"
+                },
+                {
+                    "id": 39,
+                    "intencion_id": 13,
+                    "patron": "quiero hablar con una persona",
+                    "tipo": "FRASE",
+                    "prioridad": 90,
+                    "activo": 1,
+                    "fecha_creacion": "2026-11-26 01:13:39",
+                    "fecha_actualizacion": "2026-11-26 01:13:39"
+                }
+            ],
+            "requisitos": [
+                {
+                    "id": 12,
+                    "intencion_id": 13,
+                    "codigo": "MOTIVO_CONTACTO",
+                    "nombre": "Motivo de la consulta",
+                    "tipo": "texto",
+                    "obligatorio": 0,
+                    "prioridad": 70,
+                    "descripcion": "Resumen breve para derivar la conversación al responsable.",
+                    "activo": 1,
+                    "fecha_creacion": "2026-11-26 01:48:49",
+                    "fecha_actualizacion": "2026-11-26 01:48:49"
+                }
+            ]
+        },
+        {
+            "id": 9,
+            "proyecto_id": 3,
+            "intencion_id": 11,
+            "nombre": "Solicitar demo",
+            "codigo": "ANTOFF_SOLICITAR_DEMO",
+            "descripcion": "La persona quiere conocer o probar una demostración del asistente.",
+            "categoria": "COMERCIAL",
+            "prioridad": 0,
+            "requiere_contexto": 0,
+            "permite_derivacion": 1,
+            "activa": 1,
+            "patrones": [
+                {
+                    "id": 45,
+                    "intencion_id": 11,
+                    "patron": "quiero ver la demo",
+                    "tipo": "FRASE",
+                    "prioridad": 100,
+                    "activo": 1,
+                    "fecha_creacion": "2026-11-26 01:48:49",
+                    "fecha_actualizacion": "2026-11-26 01:48:49"
+                },
+                {
+                    "id": 43,
+                    "intencion_id": 11,
+                    "patron": "demo",
+                    "tipo": "PALABRA_CLAVE",
+                    "prioridad": 80,
+                    "activo": 1,
+                    "fecha_creacion": "2026-11-26 01:18:31",
+                    "fecha_actualizacion": "2026-11-26 01:18:31"
+                }
+            ],
+            "requisitos": [
+                {
+                    "id": 10,
+                    "intencion_id": 11,
+                    "codigo": "RUBRO_NEGOCIO",
+                    "nombre": "Rubro del negocio",
+                    "tipo": "texto",
+                    "obligatorio": 0,
+                    "prioridad": 80,
+                    "descripcion": "Sirve para orientar la demostración al tipo de negocio.",
+                    "activo": 1,
+                    "fecha_creacion": "2026-11-26 01:48:49",
+                    "fecha_actualizacion": "2026-11-26 01:48:49"
+                }
+            ]
+        },
+        {
+            "id": 8,
+            "proyecto_id": 3,
+            "intencion_id": 10,
+            "nombre": "consultar soluciones",
+            "codigo": "ANTOFF_CONSULTAR_SOLUCIONES",
+            "descripcion": "Consulta sobre asistentes IA, atención al cliente, ventas, automatización o canales digitales.",
+            "categoria": "COMERCIAL",
+            "prioridad": 0,
+            "requiere_contexto": 1,
+            "permite_derivacion": 1,
+            "activa": 1,
+            "patrones": [
+                {
+                    "id": 37,
+                    "intencion_id": 10,
+                    "patron": "asistente IA",
+                    "tipo": "FRASE",
+                    "prioridad": 100,
+                    "activo": 1,
+                    "fecha_creacion": "2026-11-24 19:02:17",
+                    "fecha_actualizacion": "2026-11-24 19:02:24"
+                },
+                {
+                    "id": 42,
+                    "intencion_id": 10,
+                    "patron": "automatizar",
+                    "tipo": "PALABRA_CLAVE",
+                    "prioridad": 90,
+                    "activo": 1,
+                    "fecha_creacion": "2026-11-26 01:17:44",
+                    "fecha_actualizacion": "2026-11-26 01:17:44"
+                }
+            ],
+            "requisitos": []
+        },
+        {
+            "id": 10,
+            "proyecto_id": 3,
+            "intencion_id": 12,
+            "nombre": "Solicitar propuesta",
+            "codigo": "ANTOFF_SOLICITAR_PROPUESTA",
+            "descripcion": "La persona quiere contratar, conocer precios o pedir un presupuesto.",
+            "categoria": "VENTAS",
+            "prioridad": 0,
+            "requiere_contexto": 1,
+            "permite_derivacion": 1,
+            "activa": 1,
+            "patrones": [
+                {
+                    "id": 41,
+                    "intencion_id": 12,
+                    "patron": "quiero una propuesta",
+                    "tipo": "FRASE",
+                    "prioridad": 100,
+                    "activo": 1,
+                    "fecha_creacion": "2026-11-26 01:15:03",
+                    "fecha_actualizacion": "2026-11-26 01:15:03"
+                },
+                {
+                    "id": 44,
+                    "intencion_id": 12,
+                    "patron": "presupuesto",
+                    "tipo": "PALABRA_CLAVE",
+                    "prioridad": 90,
+                    "activo": 1,
+                    "fecha_creacion": "2026-11-26 01:19:10",
+                    "fecha_actualizacion": "2026-11-26 01:19:10"
+                }
+            ],
+            "requisitos": [
+                {
+                    "id": 11,
+                    "intencion_id": 12,
+                    "codigo": "DATOS_CONTACTO",
+                    "nombre": "Dato de contacto",
+                    "tipo": "texto",
+                    "obligatorio": 1,
+                    "prioridad": 100,
+                    "descripcion": "Medio para que Gastón continúe la propuesta comercial.",
+                    "activo": 1,
+                    "fecha_creacion": "2026-11-26 01:48:49",
+                    "fecha_actualizacion": "2026-11-26 01:48:49"
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "proyecto_id": 3,
+            "intencion_id": 9,
+            "nombre": "Conocer ANTOFF Northbots",
+            "codigo": "ANTOFF_INFORMACION_GENERAL",
+            "descripcion": "Consulta sobre qué hace ANT0FF Northbots o qué tipo de solución ofrece.\r\n",
+            "categoria": "informacion",
+            "prioridad": 0,
+            "requiere_contexto": 0,
+            "permite_derivacion": 1,
+            "activa": 1,
+            "patrones": [
+                {
+                    "id": 35,
+                    "intencion_id": 9,
+                    "patron": "que es antoff northbots",
+                    "tipo": "FRASE",
+                    "prioridad": 100,
+                    "activo": 1,
+                    "fecha_creacion": "2026-11-11 16:40:36",
+                    "fecha_actualizacion": "2026-11-11 16:40:36"
+                },
+                {
+                    "id": 34,
+                    "intencion_id": 9,
+                    "patron": "que hacen",
+                    "tipo": "FRASE",
+                    "prioridad": 100,
+                    "activo": 1,
+                    "fecha_creacion": "2026-11-11 16:39:32",
+                    "fecha_actualizacion": "2026-11-11 16:39:32"
+                },
+                {
+                    "id": 36,
+                    "intencion_id": 9,
+                    "patron": "informacion",
+                    "tipo": "PALABRA_CLAVE",
+                    "prioridad": 80,
+                    "activo": 1,
+                    "fecha_creacion": "2026-11-11 16:40:48",
+                    "fecha_actualizacion": "2026-11-11 16:40:48"
+                }
+            ],
+            "requisitos": []
+        }
+    ],
+    "requisitos": [
+        {
+            "id": 12,
+            "intencion_id": 13,
+            "codigo": "MOTIVO_CONTACTO",
+            "nombre": "Motivo de la consulta",
+            "tipo": "texto",
+            "obligatorio": 0,
+            "prioridad": 70,
+            "descripcion": "Resumen breve para derivar la conversación al responsable.",
+            "activo": 1,
+            "fecha_creacion": "2026-11-26 01:48:49",
+            "fecha_actualizacion": "2026-11-26 01:48:49"
+        },
+        {
+            "id": 10,
+            "intencion_id": 11,
+            "codigo": "RUBRO_NEGOCIO",
+            "nombre": "Rubro del negocio",
+            "tipo": "texto",
+            "obligatorio": 0,
+            "prioridad": 80,
+            "descripcion": "Sirve para orientar la demostración al tipo de negocio.",
+            "activo": 1,
+            "fecha_creacion": "2026-11-26 01:48:49",
+            "fecha_actualizacion": "2026-11-26 01:48:49"
+        },
+        {
+            "id": 11,
+            "intencion_id": 12,
+            "codigo": "DATOS_CONTACTO",
+            "nombre": "Dato de contacto",
+            "tipo": "texto",
+            "obligatorio": 1,
+            "prioridad": 100,
+            "descripcion": "Medio para que Gastón continúe la propuesta comercial.",
+            "activo": 1,
+            "fecha_creacion": "2026-11-26 01:48:49",
+            "fecha_actualizacion": "2026-11-26 01:48:49"
+        }
+    ],
+    "capacidades": [
+        "faq",
+        "catalogo",
+        "conocimiento",
+        "presupuestos",
+        "clientes",
+        "humano"
+    ],
+    "funciones": [
+        {
+            "id": 6,
+            "proyecto_id": 3,
+            "funcion_id": 5,
+            "nombre": "Derivar consulta a Gastón",
+            "categoria": "ATENCION",
+            "descripcion": "Prepara una derivación ordenada cuando la persona pide hablar con el responsable.",
+            "objetivo": "Entregar a Gastón el contexto y los datos disponibles de la consulta.",
+            "estrategia_resolucion": "Resumir la necesidad y marcar la conversación para seguimiento humano.",
+            "derivacion_humana": 1,
+            "activa": 1
+        },
+        {
+            "id": 5,
+            "proyecto_id": 3,
+            "funcion_id": 4,
+            "nombre": "Registrar interés comercial",
+            "categoria": "VENTAS",
+            "descripcion": "Registra la necesidad y los datos que una persona comparte al pedir propuesta o demo.",
+            "objetivo": "Conservar un resumen para seguimiento comercial humano.",
+            "estrategia_resolucion": "Solicitar los datos mínimos y registrarlos sin prometer una contratación.",
+            "derivacion_humana": 1,
+            "activa": 1
+        }
+    ],
+    "acciones": [
+        {
+            "id": 6,
+            "nombre": "Derivar a Gastón",
+            "operacion": "derivar_a_responsable",
+            "descripcion": "Prepara una notificación interna para que Gastón continúe la atención.",
+            "parametros": "resumen, datos_contacto, motivo",
+            "activo": 1
+        },
+        {
+            "id": 5,
+            "nombre": "Registrar interés comercial",
+            "operacion": "registrar_interesado",
+            "descripcion": "Guarda el resumen, rubro, necesidad y dato de contacto compartido por la persona.",
+            "parametros": "nombre, contacto, rubro, necesidad, canal",
+            "activo": 1
+        }
+    ],
+    "herramientas": [
+        {
+            "id": 5,
+            "nombre": "Registro de interesados Joe",
+            "tipo": "crm",
+            "descripcion": "Registro interno de consultas comerciales y derivaciones de Joe.",
+            "configuracion": "No conecta servicios externos: conserva la estructura para seguimiento humano.",
+            "activo": 1,
+            "acciones": [
+                {
+                    "id": 6,
+                    "nombre": "Derivar a Gastón",
+                    "operacion": "derivar_a_responsable",
+                    "descripcion": "Prepara una notificación interna para que Gastón continúe la atención.",
+                    "parametros": "resumen, datos_contacto, motivo",
+                    "activo": 1
+                },
+                {
+                    "id": 5,
+                    "nombre": "Registrar interés comercial",
+                    "operacion": "registrar_interesado",
+                    "descripcion": "Guarda el resumen, rubro, necesidad y dato de contacto compartido por la persona.",
+                    "parametros": "nombre, contacto, rubro, necesidad, canal",
+                    "activo": 1
+                }
+            ]
+        }
+    ],
+    "flujos": [],
+    "configuracion": {
+        "max_pasos": 10,
+        "max_errores": 3,
+        "max_reintentos": 2,
+        "autonomia": "Decide dentro de reglas"
+    }
+}
